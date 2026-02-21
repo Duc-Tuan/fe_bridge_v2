@@ -14,6 +14,7 @@ export interface IinitialDataCand {
   low: number;
   close: number;
   P: number;
+  volumne?: number;
 }
 
 export interface IDataCandCompare {
@@ -39,6 +40,7 @@ export const convertDataCandline = (data: any): IinitialDataCand[] => {
   const dataNew = {
     time: time,
     value: data.total_pnl,
+    volumne: data.volumne,
   };
 
   const P = (dataNew.value + dataNew.value + dataNew.value) / 3;
@@ -49,6 +51,7 @@ export const convertDataCandline = (data: any): IinitialDataCand[] => {
       high: dataNew.value,
       low: dataNew.value,
       close: dataNew.value,
+      volumne: dataNew.volumne,
       P,
     },
   ];

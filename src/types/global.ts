@@ -36,7 +36,8 @@ export interface ICurrentPnl {
     time: string,
     total_pnl: number
     id_symbol: string
-    statistical: IStatistical[]
+    statistical: IStatistical[],
+    volume: number
 }
 
 export interface IStatistical {

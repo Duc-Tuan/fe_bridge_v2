@@ -58,11 +58,13 @@ export const CandlestickSeriesComponent = (props: any) => {
   const lineEMA = useRef<ISeriesApi<'Line'> | null>(null);
   const lineWMA = useRef<ISeriesApi<'Line'> | null>(null);
   const lineRMA = useRef<ISeriesApi<'Line'> | null>(null);
-
+  
   const lineCompare1 = useRef<ISeriesApi<'Line'> | null>(null);
   const lineCompare2 = useRef<ISeriesApi<'Line'> | null>(null);
   const lineCompare3 = useRef<ISeriesApi<'Line'> | null>(null);
   const lineCompare4 = useRef<ISeriesApi<'Line'> | null>(null);
+  
+  const indicatorVolumne = useRef<any>(null);
 
   const tooltipRef = useRef<HTMLDivElement>(null);
   const allData = useRef<BarData[]>([]);
@@ -194,6 +196,25 @@ export const CandlestickSeriesComponent = (props: any) => {
       // wickColor: "red"
     });
     candleSeriesRef.current = candleSeries;
+
+    const volumeSeries = chart.addHistogramSeries({
+      priceFormat: {
+        type: 'volume',
+      },
+      priceScaleId: '', // overlay
+      priceLineVisible: false,
+      lastValueVisible: false,
+    });
+
+    // set scaleMargins trên scale mặc định
+    chart.priceScale('').applyOptions({
+      scaleMargins: {
+        top: 0.9,
+        bottom: 0,
+      },
+    });
+
+    indicatorVolumne.current = volumeSeries
 
     const pLineSeries = chart.addLineSeries({
       color: getColorChart(),
@@ -349,6 +370,8 @@ export const CandlestickSeriesComponent = (props: any) => {
       lineCompare2.current = null;
       lineCompare3.current = null;
       lineCompare4.current = null;
+      indicatorVolumne.current = null;
+      tooltip.remove();
       allData.current = [];
     };
   }, []);
@@ -467,6 +490,18 @@ export const CandlestickSeriesComponent = (props: any) => {
     lineWMA.current?.setData(dataWMA as any);
     lineRMA.current?.setData(dataRMA as any);
     candleSeriesRef.current.setData(data);
+
+    
+    const volumeData = allData.current.map((candle: any) => ({
+        time: candle.time,
+        value: candle?.volumne,
+        color: candle.close > candle.open
+        ? '#26a69a42'
+        : '#ef535042'
+      }));
+      
+    indicatorVolumne.current?.setData(volumeData);
+
     pLineSeriesRe(data);
   };
 
@@ -527,6 +562,9 @@ export const CandlestickSeriesComponent = (props: any) => {
     }
     if (lineRMA.current) {
       lineRMA.current.applyOptions({ visible: indicatorChart.find((i: any) => i.value === 'rma').active });
+    }
+    if (indicatorVolumne.current) {
+      indicatorVolumne.current.applyOptions({ visible: indicatorChart.find((i: any) => i.value === 'volumeV2').active });
     }
   }, [indicatorChart]);
 

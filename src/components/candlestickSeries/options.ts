@@ -139,6 +139,7 @@ export function mergeLatestData(
             high: point.high,
             low: point.low,
             close: point.close,
+            volumne: point.volumne,
         });
     } else {
         const idx = updated.length - 1
@@ -148,6 +149,7 @@ export function mergeLatestData(
             high: Math.max(updated[idx].high, point.high),
             low: Math.min(updated[idx].low, point.low),
             close: point.close, // close = giá mới nhất
+            volumne: point.volumne,
         };
     }
 
