@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+:root,
+:root.blue,
+:root.green,
+:root.ocean,
+:root.purple,
+:root.pink,
+:root.orange {
+  transition: --color-background 5s ease, --color-background-opacity-5 5s ease,
+    --color-background-opacity-2 5s ease, --color-background-opacity-01 5s ease,
+    --color-text 5s ease;
+}
+
+:root {
+  --color-background: #ff637e;
+  --color-background-atr: #0000ff;
+  --color-background-atr-1: rgba(0, 0, 255, 0.05);
+  --color-background-adr: rgb(225, 0, 255);
+  --color-background-adr-1: rgba(225, 0, 255, 0.05);
+
+  --color-background-roc: rgb(52, 211, 153);
+  --color-background-roc-1: rgba(52, 211, 153, 0.05);
+
+  --color-background-slope: #f59e0b;
+  --color-background-slope-1: rgba(245, 158, 11, 0.05);
+
+  --color-background-rolling: #8b5cf6;
+  --color-background-rolling-1: rgba(139, 92, 246, 0.05);
+
+  --color-background-zScore: #3b82f6;
+  --color-background-zScore-1: rgba(59, 130, 246, 0.05);
+
+  --color-background-sma: #1E90FF;
+  --color-background-ema: #FFD700;
+  --color-background-wma: #32CD32;
+  --color-background-rma: #800080;
+
+  /* ["#4FC3F7", "#FF6F61", "#2ECC71", "#8E44AD", "#F1C40F", "#2C3E50","#ECF0F1", "#E67E22", "#C0392B", "#1ABC9C"] */
+  --color-background-lineCompare1: #4FC3F7;
+  --color-background-lineCompare2: #FF6F61;
+  --color-background-lineCompare3: #8E44AD;
+  --color-background-lineCompare4: #F1C40F;
+
+  --color-background-adx: #FFD700;
+  --color-background-adx-positive-di: #00FF7F;
+  --color-background-adx-minus-di: #FF4500;
+  
+  --color-background-opacity-5: rgba(255, 99, 125, 0.5);
+  --color-background-opacity-2: rgba(255, 99, 125, 0.2);
+  --color-background-opacity-1: rgba(255, 99, 125, 0.05);
+  --color-background-opacity-01: rgba(255, 99, 125, 0.01);
+  --color-text: #ffff;
+  --color-text-shadown: 0px 1px 1px var(--color-background),
+    0px 1px 2px var(--color-background), 0px 2px 4px var(--color-background);
+
+  --bg-primary: #ff637e;
+  --bg-blue: #0000ff;
+  --bg-green: #0dff00;
+  --bg-ocean: #00ffd0;
+  --bg-purple: #d900ff;
+  --bg-pink: #ff00b3;
+  --bg-orange: #ff7700;
+}
+
+.blue {
+  --color-background: #0000ff;
+  --color-background-opacity-5: rgba(0, 0, 255, 0.5);
+  --color-background-opacity-2: rgba(0, 0, 255, 0.2);
+  --color-background-opacit1-1: rgba(0, 0, 255, 0.05);
+  --color-background-opacity-01: rgba(0, 0, 255, 0.01);
+  --color-text-shadown: 0px 1px 1px var(--color-background),
+    0px 1px 2px var(--color-background), 0px 2px 4px var(--color-background);
+}
+.green {
+  --color-background: #0dff00;
+  --color-background-opacity-5: rgba(13, 255, 0, 0.5);
+  --color-background-opacity-2: rgba(13, 255, 0, 0.2);
+  --color-background-opacity-1: rgba(13, 255, 0, 0.05);
+  --color-background-opacity-01: rgba(13, 255, 0, 0.01);
+  --color-text-shadown: 0px 1px 1px var(--color-background),
+    0px 1px 2px var(--color-background), 0px 2px 4px var(--color-background);
+}
+.ocean {
+  --color-background: #00ffd0;
+  --color-background-opacity-5: rgba(0, 255, 208, 0.5);
+  --color-background-opacity-2: rgba(0, 255, 208, 0.2);
+  --color-background-opacity-1: rgba(0, 255, 208, 0.05);
+  --color-background-opacity-01: rgba(0, 255, 208, 0.01);
+  --color-text-shadown: 0px 1px 1px var(--color-background),
+    0px 1px 2px var(--color-background), 0px 2px 4px var(--color-background);
+}
+.purple {
+  --color-background: #d900ff;
+  --color-background-opacity-5: rgba(217, 0, 255, 0.5);
+  --color-background-opacity-2: rgba(217, 0, 255, 0.2);
+  --color-background-opacity-1: rgba(217, 0, 255, 0.05);
+  --color-background-opacity-01: rgba(217, 0, 255, 0.01);
+  --color-text-shadown: 0px 1px 1px var(--color-background),
+    0px 1px 2px var(--color-background), 0px 2px 4px var(--color-background);
+}
+.pink {
+  --color-background: #ff00b3;
+  --color-background-opacity-5: rgba(255, 0, 179, 0.5);
+  --color-background-opacity-2: rgba(255, 0, 179, 0.2);
+  --color-background-opacity-1: rgba(255, 0, 179, 0.05);
+  --color-background-opacity-01: rgba(255, 0, 179, 0.01);
+  --color-text-shadown: 0px 1px 1px var(--color-background),
+    0px 1px 2px var(--color-background), 0px 2px 4px var(--color-background);
+}
+.orange {
+  --color-background: #ff7700;
+  --color-background-opacity-5: rgba(255, 119, 0, 0.5);
+  --color-background-opacity-2: rgba(255, 119, 0, 0.2);
+  --color-background-opacity-1: rgba(255, 119, 0, 0.05);
+  --color-background-opacity-01: rgba(255, 119, 0, 0.01);
+  --color-text-shadown: 0px 1px 1px var(--color-background),
+    0px 1px 2px var(--color-background), 0px 2px 4px var(--color-background);
+}
