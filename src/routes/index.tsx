@@ -22,6 +22,7 @@ const settingChildren = [
   PathName.LANGUAGE,
   PathName.INFOACC,
   PathName.DECENTRAIZATION,
+  PathName.MUTATION_STATISTICS,
   PathName.NOTIFICATION_DETAIL(),
   PathName.DECENTRAIZATION_DETAIL(),
 ].map((path) => ({

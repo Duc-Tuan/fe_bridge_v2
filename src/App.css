@@ -64,9 +64,20 @@ input[type='checkbox'].custom-checkbox:checked::after {
   overflow-y: auto; /* bật scroll dọc */
 }
 
+.ant-empty.ant-empty-normal{
+  min-height: 59vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.ant-table-body::-webkit-scrollbar,
 .my-scroll::-webkit-scrollbar {
   /* width: 4px; */
-  width: 0; /* độ rộng thanh cuộn */
+  width: 0 !important; /* độ rộng thanh cuộn */ 
+}
+
+.ant-table-container{
+  scrollbar-color: initial !important;
 }
 
 .my-scroll::-webkit-scrollbar-track {

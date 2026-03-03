@@ -160,7 +160,7 @@ export default function AccTransaction() {
       case 'EXNESS':
         content = (
           <ViewAccTransaction
-            data={dataServerTransaction.filter((i) => i.type_acc === 'EXNESS')}
+            data={dataServerTransaction.filter((i) => i.type_acc === 'DEMO')}
             dataRisk={dataRisk}
             dataDailtRisk={dataDailtRisk}
           />
@@ -213,8 +213,8 @@ export default function AccTransaction() {
         return dataServerTransaction.filter((i) => i.type_acc === 'VAY').length;
       case 'SWWING':
         return dataServerTransaction.filter((i) => i.type_acc === 'SWWING').length;
-      case 'EXNESS':
-        return dataServerTransaction.filter((i) => i.type_acc === 'EXNESS').length;
+      case 'DEMO':
+        return dataServerTransaction.filter((i) => i.type_acc === 'DEMO').length;
       case 'BOOT_STRATEGY':
         return dataServerTransaction.filter((i) => i.type_acc === 'BOOT_STRATEGY').length;
       default:

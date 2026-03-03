@@ -1,6 +1,6 @@
 import axiosClient from "../services/axiosClient";
 import axiosClientSymbol from "../services/axiosClient copy";
-import type { IPagination } from "../types/global";
+import type { IPagination, QueryLots } from "../types/global";
 
 export const symbolApi = async (pagination: IPagination, id_symbol: number) => {
     const data = await axiosClientSymbol.get('/symbols', {
@@ -29,6 +29,31 @@ export const getStatistical = async (login_id: number) => {
             login_id,
         },
     })
+    return data
+}
+
+
+export const getMutationStatistics = async (query: QueryLots) => {
+    const data = await axiosClientSymbol.get('/mutation_statistics', {
+        params: {
+            page: query.page,
+            limit: query.limit,
+            start_time: query.start_time,
+            end_time: query.end_time,
+            acc_monitor: query.acc_transaction,
+        },
+    })
+
+    return {
+        data: data.data
+    }
+}
+
+export const exportMutationStatistics = async () => {
+    const data = await axiosClientSymbol.get('/export-file-mutation-statistics',
+        {
+            responseType: 'blob'
+        })
     return data
 }
 

@@ -11,6 +11,7 @@ import Email from './Screens/Email';
 import Language from './Screens/Language';
 import Notifition from './Screens/Notifition';
 import { datafunctionSetting, pathSetting, type IOptionDatafunctionSetting } from './type';
+import MutationStatistics from './Screens/MutationStatistics';
 
 export default function SettingTransaction() {
   const { t } = useTranslation();
@@ -68,6 +69,9 @@ export default function SettingTransaction() {
       case 'Decentralization':
         content = <Decentralization />;
         break;
+      case 'MutationStatistics':
+        content = <MutationStatistics />;
+        break;
       default:
         null;
     }
@@ -106,6 +110,9 @@ export default function SettingTransaction() {
       case href.startsWith(DecentralizationBase):
       case href === pathSetting(PathName.DECENTRAIZATION):
         handlelick(data[6], 6, false);
+        break;
+      case href === pathSetting(PathName.MUTATION_STATISTICS):
+        handlelick(data[7], 7, false);
         break;
       default:
         break;

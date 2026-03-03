@@ -20,6 +20,7 @@ export const PathName = {
     CREATE_BOOT_BB: "create_boot_bb",
     BOOT_BB: "boot_bb",
     BOOT_BB_STATISTISCAL: "boot_bb_statistical",
+    MUTATION_STATISTICS: "mutation_statistics",
     TRANSACTION_ACC_MONITOR_BOOT: "transaction_acc_monitor_boot",
     DECENTRAIZATION_DETAIL: (id?: number) => `/settings/decentralization/${id ?? ':id'}`,
     NOTIFICATION_DETAIL: (id?: number) => `/settings/notification/${id ?? ':id'}`,

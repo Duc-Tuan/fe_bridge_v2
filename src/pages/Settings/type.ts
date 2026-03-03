@@ -1,9 +1,10 @@
+import type { TableColumnsType } from "antd";
 import { PathName } from "../../routes/path";
 import type { Option } from "../History/type";
 
 export interface IDatafunction {
     title: string;
-    type: "Info" | "Acc_tracking" | "Acc_transaction" | "Language" | "Email" | "Notifition" | "Decentralization"
+    type: "Info" | "Acc_tracking" | "Acc_transaction" | "Language" | "Email" | "Notifition" | "Decentralization" | "MutationStatistics"
 }
 
 export interface IOptionDatafunctionSetting extends IDatafunction {
@@ -59,6 +60,12 @@ export const datafunctionSetting: IOptionDatafunctionSetting[] = [
         title: "Phân quyền",
         type: "Decentralization",
         path: PathName.DECENTRAIZATION
+    },
+    {
+        active: false,
+        title: "Thống kê biến động",
+        type: "MutationStatistics",
+        path: PathName.MUTATION_STATISTICS
     },
 ]
 
@@ -281,3 +288,24 @@ export interface IDetailUser {
         id: number, acc_transaction_id: number
     }[]
 }
+
+export interface IDataMutationStatistics {
+    key?: React.Key;
+    id: number,
+    cycle: string,
+    accMonitor: number,
+    time: string,
+    statistics: number,
+    distance: number,
+    high: number,
+    low: number,
+    close: number,
+    open: number,
+}
+
+export const columns: TableColumnsType<IDataMutationStatistics> = [
+    { title: 'Tài khoản', dataIndex: 'accMonitor', key: 'accMonitor', className: "font-semibold" },
+    { title: 'Đột biến', dataIndex: 'statistics', key: 'statistics', className: "font-semibold" },
+    { title: 'Chu kỳ', dataIndex: 'cycle', key: 'cycle', className: "font-semibold" },
+    { title: 'Thời gian', dataIndex: 'time', key: 'time', className: "font-semibold" },
+];
