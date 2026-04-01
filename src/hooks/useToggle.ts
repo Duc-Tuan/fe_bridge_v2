@@ -1,7 +1,11 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 export function useToggle(initialValue: boolean = false): [boolean, () => void, (value: boolean) => void] {
   const [value, setValue] = useState<boolean>(initialValue);
+
+  useEffect(() => {
+    setValue(initialValue);
+  }, [initialValue]);
 
   const toggle = useCallback(() => setValue((v) => !v), []);
   const set = useCallback((v: boolean) => setValue(v), []);

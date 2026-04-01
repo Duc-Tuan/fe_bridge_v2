@@ -1,3 +1,4 @@
+import type { IBootComOne } from "../pages/BootStrategy/screen/BootComOne/type";
 import type { OrderType } from "../pages/BootSymmetricalOrder/type";
 import axiosClient from "../services/axiosClient";
 import axiosClientSymbol from "../services/axiosClient copy";
@@ -287,6 +288,61 @@ export const updateRoundsBootBB = async (body: RoundsBootBB[]) => {
 
 export const deleteRoundsBootBB = async ({ id }: { id: number }) => {
     const data = await axiosClientSymbol.delete('/rounds_boot_bb', {
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        data: {
+            id
+        }
+    })
+
+    return data.data
+}
+
+// BOOT COM ONE
+export const getAllBootComOne = async (query: QueryLots) => {
+    const data = await axiosClientSymbol.get('/boot_com_one', {
+        params: {
+            page: query.page,
+            limit: query.limit,
+            accTransaction: query.accTransaction,
+            status: query.statusBoot
+        },
+    })
+
+    return data.data
+}
+
+export const getDetailBootComOne = async (id: number) => {
+    const data = await axiosClientSymbol.get(`/boot_com_one/${id}`)
+
+    return data.data
+}
+
+export const createBootComOne = async (body: IBootComOne) => {
+    const data = await axiosClientSymbol.post('/boot_com_one', body, {
+        headers: {
+            'Content-Type': 'application/json',
+        },
+    })
+
+    return data.data
+}
+
+export const updateBootComOne = async (body: IBootComOne) => {
+    console.log(body);
+    
+    const data = await axiosClientSymbol.patch('/boot_com_one', body, {
+        headers: {
+            'Content-Type': 'application/json',
+        },
+    })
+
+    return data.data
+}
+
+export const deleteBootComOne = async ({ id }: { id: number }) => {
+    const data = await axiosClientSymbol.delete('/boot_com_one', {
         headers: {
             'Content-Type': 'application/json',
         },

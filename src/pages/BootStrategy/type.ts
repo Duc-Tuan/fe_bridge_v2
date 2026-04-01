@@ -4,7 +4,7 @@ import type { Option } from "../History/type";
 
 export interface IDatafunction {
     title: string;
-    type: "boot_bb" | "create_boot_bb" | "boot_bb_statistical"
+    type: "boot_bb" | "create_boot_bb" | "boot_bb_statistical" | "boot_com_one" | "create_boot_com_one"
 }
 
 export interface IOptionDatafunction extends IDatafunction {
@@ -27,12 +27,18 @@ export const datafunction: IOptionDatafunction[] = [
         type: "boot_bb",
         path: PathName.BOOT_BB
     },
-    // {
-    //     active: false,
-    //     title: "Thống kê",
-    //     type: "boot_bb_statistical",
-    //     path: PathName.BOOT_BB_STATISTISCAL
-    // }
+    {
+        active: false,
+        title: "Boot cào com mã 01",
+        type: "create_boot_com_one",
+        path: PathName.CREATE_BOOT_COM_ONE
+    },
+    {
+        active: false,
+        title: "Thông số boot cào com mã 01",
+        type: "boot_com_one",
+        path: PathName.BOOT_COM_ONE
+    }
 ]
 
 interface IOption extends Option<number> {

@@ -3,7 +3,7 @@ import type { EMO, IStatus_sl_tp } from "../Transaction/type";
 
 export interface IDatafunction {
     title: string;
-    type: "Positions" | "Orders" | "Deals" | "Lot" | "boot_bb" | "info_boot_bollinger_bands" | "BOOT_DCA"
+    type: "Positions" | "Orders" | "Deals" | "Lot" | "boot_bb" | "info_boot_bollinger_bands" | "BOOT_DCA" | "BOOT_COM_ONE"
 }
 
 export interface IOptionDatafunction extends IDatafunction {
@@ -18,8 +18,13 @@ export const datafunction: IOptionDatafunction[] = [
     },
     {
         active: false,
-        title: "Các lô đã vào lệnh của boot DCA",
+        title: "Các lô của boot DCA",
         type: "BOOT_DCA"
+    },
+    {
+        active: false,
+        title: "Các lô của boot cào com",
+        type: "BOOT_COM_ONE"
     },
     {
         active: false,

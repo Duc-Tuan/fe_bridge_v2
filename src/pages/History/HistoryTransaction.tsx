@@ -7,6 +7,7 @@ import Orders from './Screens/Orders'
 import Positions from './Screens/Positions'
 import { datafunction, type IOptionDatafunction } from './type'
 import BootDCA from './Screens/BootDCA'
+import BootComOne from './Screens/BootComeOne'
 
 export default function HistoryTransaction() {
     const { t } = useTranslation()
@@ -57,6 +58,9 @@ export default function HistoryTransaction() {
                 break;
             case "BOOT_DCA":
                 content = <BootDCA />
+                break;
+            case "BOOT_COM_ONE":
+                content = <BootComOne />
                 break;
             default:
                 null

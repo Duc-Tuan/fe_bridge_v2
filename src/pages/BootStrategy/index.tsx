@@ -7,6 +7,8 @@ import InfoBoot from './screen/InfoBoot';
 import { useNavigate } from 'react-router-dom';
 import { PathName } from '../../routes/path';
 import Statistical from './screen/Statistical';
+import SetupBoot from './screen/BootComOne/SetupBoot';
+import ViewBoot from './screen/BootComOne/ViewBoot';
 
 function BootStrategy() {
   const { t } = useTranslation();
@@ -57,6 +59,12 @@ function BootStrategy() {
       case 'boot_bb':
         content = <InfoBoot />;
         break;
+      case 'create_boot_com_one':
+        content = <SetupBoot />;
+        break;
+      case 'boot_com_one':
+        content = <ViewBoot />;
+        break;
       default:
         null;
     }
@@ -69,9 +77,14 @@ function BootStrategy() {
 
   useEffect(() => {
     const bootBBBase = PathName.BOOT_BB_DETAIL().replace('/:id', '');
+    const bootComOneBase = PathName.BOOT_COM_ONE_DETAIL().replace('/:id', '');
 
     switch (true) {
-      case href === pathBootStrategy(PathName.BOOT_BB_STATISTISCAL):
+      case href.startsWith(bootComOneBase):
+      case href === pathBootStrategy(PathName.BOOT_COM_ONE):
+        handlelick(data[3], 3, false);
+        break;
+      case href === pathBootStrategy(PathName.CREATE_BOOT_COM_ONE):
         handlelick(data[2], 2, false);
         break;
       case href.startsWith(bootBBBase):

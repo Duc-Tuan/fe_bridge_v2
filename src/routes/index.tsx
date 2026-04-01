@@ -46,7 +46,10 @@ const bootStrategy = [
   PathName.BOOT_BB_STATISTISCAL,
   PathName.CREATE_BOOT_BB,
   PathName.BOOT_BB,
+  PathName.CREATE_BOOT_COM_ONE,
+  PathName.BOOT_COM_ONE,
   PathName.BOOT_BB_DETAIL(),
+  PathName.BOOT_COM_ONE_DETAIL(),
 ].map((path) => ({
   path,
   element: <BootStrategy />,

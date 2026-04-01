@@ -445,14 +445,14 @@ const Modal = ({
     await postSendOrder(dataCurrent)
       .then((data) => {
         setLoading(false);
-        const isError = data.data.message && data.data.message.find((a: any) => a.status === 'error');
-        if (isError) {
-          const mess = data.data.message
-            .map((a: any) => a.symbol)
-            .map((s: any) => s.trim())
-            .join(', ');
-          return toast.error(`Vào lệnh ${mess} thất bại / ${isError.message}`);
-        }
+        // const isError = data.data.message && data.data.message.find((a: any) => a.status === 'error');
+        // if (isError) {
+        //   const mess = data.data.message
+        //     .map((a: any) => a.symbol)
+        //     .map((s: any) => s.trim())
+        //     .join(', ');
+        //   return toast.error(`Vào lệnh ${mess} thất bại / ${isError.message}`);
+        // }
         setOpen(false);
         toast.success('Vào lệnh thành công!');
       })

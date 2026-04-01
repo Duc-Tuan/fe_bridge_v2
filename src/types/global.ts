@@ -92,7 +92,7 @@ export interface QueryLots extends IPagination {
     statusBoot?: number,
     accTransaction?: number | null,
     accMonitor?: number | null,
-    boot_check?: "BOOT" | "LENH",
+    boot_check?: "BOOT" | "LENH" | "BOOT_COM_ONE",
 }
 
 export interface IPostCloseOrder {

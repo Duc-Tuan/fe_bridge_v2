@@ -20,6 +20,8 @@ export const PathName = {
     CREATE_BOOT_BB: "create_boot_bb",
     BOOT_BB: "boot_bb",
     BOOT_BB_STATISTISCAL: "boot_bb_statistical",
+    CREATE_BOOT_COM_ONE: "create_boot_com_one",
+    BOOT_COM_ONE: "boot_com_one",
     MUTATION_STATISTICS: "mutation_statistics",
     TRANSACTION_ACC_MONITOR_BOOT: "transaction_acc_monitor_boot",
     DECENTRAIZATION_DETAIL: (id?: number) => `/settings/decentralization/${id ?? ':id'}`,
@@ -27,4 +29,5 @@ export const PathName = {
     BOOT_ORDER_DETAIL: (id?: number) => `/symmetrical-order/monitor_boot/${id ?? ':id'}`,
     BOOT_ACC_ORDER_DETAIL: (id?: number) => `/symmetrical-order/monitor_acc_boot/${id ?? ':id'}`,
     BOOT_BB_DETAIL: (id?: number) => `/boot_strategy/boot_bb/${id ?? ':id'}`,
+    BOOT_COM_ONE_DETAIL: (id?: number) => `/boot_strategy/boot_com_one/${id ?? ':id'}`,
 }
